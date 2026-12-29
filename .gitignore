@@ -1,0 +1,19 @@
+# Credentials and per-machine files
+.env
+.env.*
+*.local
+*.pem
+*.key
+secrets.json
+settings.local.json
+
+# Browser profiles and temporary files
+work/
+profile-*/
+node_modules/
+*.log
+*.zip
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

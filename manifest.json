@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "轻译 · 划词翻译",
+  "version": "1.1.0",
+  "description": "在网页上选中文字，点击旁边的图标查看译文。支持 DeepSeek 和硅基流动。",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "轻译 · 翻译设置",
+    "default_popup": "settings.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png"
+    }
+  },
+  "options_page": "settings.html",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "https://api.siliconflow.cn/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src https://api.deepseek.com https://api.siliconflow.cn; base-uri 'none'"
+  },
+  "background": { "service_worker": "worker.js" },
+  "content_scripts": [{
+    "matches": ["https://*/*", "http://*/*"],
+    "all_frames": true,
+    "match_about_blank": true,
+    "run_at": "document_idle",
+    "js": ["common.js", "content.js"]
+  }]
+}

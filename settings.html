@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轻译 · 翻译设置</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="settings.css">
+  <script src="common.js" defer></script>
+  <script src="settings.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img alt="" src="icons/128.png" width="36" height="36">
+      <h1>轻译</h1><span class="sub">划词翻译</span>
+      <span id="status" role="status" aria-live="polite">读取中</span>
+    </header>
+    <form autocomplete="off">
+      <fieldset id="controls" disabled>
+        <fieldset>
+          <legend>翻译服务</legend>
+          <div class="providers">
+            <label><input type="radio" value="siliconflow" name="service" checked>硅基流动</label>
+            <label><input type="radio" value="deepseek" name="service">DeepSeek</label>
+          </div>
+        </fieldset>
+
+        <div class="field">
+          <div class="label-line">
+            <label for="key">API Key</label>
+            <a id="getKey" target="_blank" rel="noopener noreferrer">
+              获取密钥
+              <svg viewBox="0 0 16 16"><path d="M4 12 12 4M4 4h8v8"/></svg>
+            </a>
+          </div>
+          <div class="control">
+            <input type="password" id="key" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="1024" dir="ltr" placeholder="粘贴 API Key">
+            <button id="eye" type="button" aria-label="显示密钥" title="显示密钥" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+                <path id="slash" d="m4 3 16 18"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="field">
+          <div class="label-line">
+            <label for="model">模型 ID</label>
+            <button type="button" id="reset" hidden>恢复默认</button>
+          </div>
+          <input type="text" id="model" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="160" dir="ltr">
+        </div>
+        <div class="field">
+          <label for="target">默认译为</label>
+          <div class="control">
+            <select id="target"></select>
+            <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+        </div>
+        <p id="error" role="alert" hidden></p>
+        <button id="save" type="submit">保存设置</button>
+        <div class="privacy">
+          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
+          <span>密钥仅保存在本机。点击划词图标后，才会将选中文字发送给所选服务商。</span>
+        </div>
+      </fieldset>
+    </form>
+  </main>
+</body>
+</html>
