@@ -2,7 +2,8 @@
 
 在网页上选中文字，点击选区旁的蓝色图标，就能在原文附近看到逐步显示的译文。只划词不会发起翻译请求。
 
-[下载 v1.1.0](https://github.com/MstZzz/qingyi-edge/archive/refs/tags/v1.1.0.zip) · [安装与升级说明](安装与使用.txt)
+**[下载最新版轻译（ZIP）](https://github.com/MstZzz/qingyi-edge/releases/latest/download/QingYi-Edge.zip)** · [版本记录](https://github.com/MstZzz/qingyi-edge/releases) · [安装与升级说明](安装与使用.txt)
+<!-- 发布新版时，请将安装包以 QingYi-Edge.zip 的固定文件名附加到 Release，以保持上方直链可用。 -->
 
 ![在 Edge 中选中一段日文，点击翻译图标后，简体中文译文显示在选区下方](docs/preview.png)
 
