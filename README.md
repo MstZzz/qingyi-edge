@@ -5,8 +5,10 @@
   <p><strong>Edge 划词翻译，在原文旁直接看译文。</strong></p>
   <p>
     <a href="https://github.com/MstZzz/qingyi-edge/releases/latest/download/QingYi-Edge.zip"><strong>下载最新版（ZIP）</strong></a>
+    · <a href="https://mstzzz.github.io/qingyi-edge/">轻译官网</a>
     · <a href="https://github.com/MstZzz/qingyi-edge/releases">版本记录</a>
     · <a href="安装与使用.txt">完整使用说明</a>
+    · <a href="https://mstzzz.github.io/qingyi-edge/privacy/">隐私政策</a>
   </p>
 </div>
 
