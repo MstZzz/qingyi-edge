@@ -89,23 +89,31 @@ async function readTranslation(response, emit) {
   if (!received) throw new Notice("模型没有返回译文，请检查模型设置。", true);
 }
 
-async function translate(input, send, controller) {
+function smartTarget(text) {
+  if (/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u.test(text)) return "zh-Hans";
+  const han = text.match(/\p{Script=Han}/gu)?.length || 0;
+  const words = text.match(/[A-Za-z]+/g)?.length || 0;
+  return han > 0 && han >= words ? "en" : "zh-Hans";
+}
+
+async function translate(input, send, controller, testPrefs) {
   if (!await locked) throw new Notice("无法访问本地设置，请重新加载扩展。");
-  const prefs = await QingYi.preferences();
+  const prefs = testPrefs || await QingYi.preferences();
   const provider = QingYi.provider(prefs.provider);
   const service = services[provider];
   const account = prefs[provider] || {};
-  const target = QingYi.target(input.target || prefs.target);
+  const preferred = QingYi.target(input.target || prefs.target);
   const source = Object.hasOwn(languages, input.source) ? input.source : "auto";
-  send({ type: "target", target });
   if (typeof input.text !== "string" || !input.text.trim()) throw new Notice("请先选中文字。");
   if (input.text.length > 2 * maxChars || Array.from(input.text).length > maxChars) {
     throw new Notice("一次最多翻译 " + maxChars + " 个字符，请分段选择。");
   }
+  const target = preferred === "smart" ? smartTarget(input.text) : preferred;
+  send({ type: "target", target });
   if (!account.key) throw new Notice("先填写" + (provider === "deepseek" ? " DeepSeek " : "硅基流动的 ") + "API Key，就可以开始翻译。", true);
   const model = account.model || service.model;
   const body = {
-    model, stream: true, max_tokens: 8192,
+    model, stream: true, max_tokens: testPrefs ? 64 : 8192,
     messages: [
       { role: "system", content: translationPrompt(source, target) },
       { role: "user", content: input.text }
@@ -140,7 +148,27 @@ function fromTab(sender) {
   return sender?.id === chrome.runtime.id && sender.tab?.id != null;
 }
 
-chrome.runtime.onMessage.addListener((message, sender) => {
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === "install") chrome.runtime.openOptionsPage();
+});
+
+chrome.runtime.onMessage.addListener((message, sender, reply) => {
+  if (message?.type === "test" && sender.id === chrome.runtime.id &&
+      sender.url === chrome.runtime.getURL("settings.html")) {
+    const { provider, key, model } = message;
+    if (!Object.hasOwn(services, provider) || !key || !model) {
+      reply({ error: "请检查服务商、密钥和模型。" });
+      return;
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
+    const prefs = { provider, [provider]: { key, model } };
+    translate({ text: "Hello", source: "en", target: "zh-Hans" }, () => {}, controller, prefs)
+      .then(() => reply({ ok: true }), err => reply({ error: err instanceof Notice
+        ? err.message : controller.signal.aborted ? "连接超时，请稍后再试。" : "无法连接服务，请检查网络。" }))
+      .finally(() => clearTimeout(timeout));
+    return true;
+  }
   if (fromTab(sender) && message?.type === "settings") chrome.runtime.openOptionsPage();
 });
 

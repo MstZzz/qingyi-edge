@@ -31,7 +31,9 @@ const QingYi = (() => {
   // v1.0 saved the default model as a literal ID. Resolve it on read, without
   // rewriting keys or preventing a user from explicitly selecting it again.
   async function preferences() {
-    const prefs = await chrome.storage.local.get(["provider", "target", ...Object.keys(services)]);
+    const prefs = await chrome.storage.local.get(["provider", "target", "targetMode", ...Object.keys(services)]);
+    // Earlier versions saved Simplified Chinese even when the default was untouched.
+    if (!prefs.targetMode && prefs.target === "zh-Hans") prefs.target = "smart";
     const sf = prefs.siliconflow;
     if (sf && (sf.useDefaultModel ?? (sf.model === "deepseek-ai/DeepSeek-V4-Flash"))) {
       sf.model = services.siliconflow.model;
@@ -41,6 +43,6 @@ const QingYi = (() => {
   return {
     languages, services, languageOptions, preferences, maxChars: 6000,
     provider: id => Object.hasOwn(services, id) ? id : "siliconflow",
-    target: code => Object.hasOwn(languages, code) ? code : "zh-Hans"
+    target: code => Object.hasOwn(languages, code) ? code : "smart"
   };
 })();

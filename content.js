@@ -32,10 +32,13 @@
     :focus-visible { outline: 2px solid #96afff; outline-offset: 1px; }
     svg { display: block; pointer-events: none; }
     #mark {
-      width: 32px; height: 32px; border-radius: 9px;
-      box-shadow: 0 0 0 1.5px #ffffffed, 0 3px 10px #18225142, 0 1px 3px #14183738;
-      background: linear-gradient(145deg, #6a89ff, #3e54e2);
+      width: 32px; height: 32px; padding: 3px; border-radius: 10px;
       transition: transform .14s, filter .14s;
+    }
+    #mark svg {
+      width: 100%; height: 100%; border-radius: 7px;
+      box-shadow: 0 0 0 1px #ffffffed, 0 2px 7px #18225142, 0 1px 3px #14183738;
+      background: linear-gradient(145deg, #6a89ff, #3e54e2);
     }
     #mark:hover { transform: scale(1.06); filter: brightness(1.08); }
     #mark:active { transform: scale(.96); }
@@ -293,11 +296,11 @@
     if (keep) moved = true;
     if (!keep) {
       moved = false;
-      source.value = "auto";
       target.value = "zh-Hans";
       panel.showPopover();
     }
-    translate(!keep);
+    source.value = "auto";
+    translate(true);
   }
   function showNote(text, configure = false, busy = false) {
     result.textContent = "";
