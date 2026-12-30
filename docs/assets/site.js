@@ -55,7 +55,44 @@ addEventListener('pageshow', scheduleNav);
 updateNav();
 
 if (onHome) {
-  // Pre-written samples only. The site has no API or storage access.
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = q('.hero');
+  const scene = q('.landscape',hero);
+  let lastSpark = 0;
+  // Only decorate the illustration. Leave scrolling, links and text selection alone.
+  function sparkle(event) {
+    if (reduced.matches || event.target.closest('.copy, a, button') || !hero.animate) return;
+    const tap = event.type === 'pointerdown';
+    if (!tap && (event.pointerType !== 'mouse' || event.buttons || event.timeStamp - lastSpark < 90)) return;
+    const area = scene.getBoundingClientRect();
+    const {clientX:x,clientY:y} = event;
+    if (x < area.left + area.width * .5 || y < area.top + area.height * .11) return;
+    lastSpark = event.timeStamp;
+    const box = hero.getBoundingClientRect();
+    const count = tap ? 7 : 1;
+    for (let i = 0; i < count; i++) {
+      const star = document.createElement('i');
+      star.className = 'spark';
+      star.setAttribute('aria-hidden','true');
+      star.style.left = x - box.left - 7 + 'px';
+      star.style.top = y - box.top - 7 + 'px';
+      hero.append(star);
+      const angle = 2 * Math.PI * i / count;
+      const reach = 35 + Math.random() * 36;
+      const dx = tap ? Math.cos(angle) * reach : Math.random() * 20 - 10;
+      const dy = tap ? Math.sin(angle) * reach - 20 : -36;
+      const drift = star.animate([
+        {opacity:0,transform:'translate(0,0) rotate(0deg) scale(.45)'},
+        {opacity:1,offset:.25,transform:'translate(' + dx*.25 + 'px,' + dy*.25 + 'px) rotate(20deg) scale(1)'},
+        {opacity:0,transform:'translate(' + dx + 'px,' + dy + 'px) rotate(95deg) scale(.15)'}
+      ],{duration:650 + Math.random() * 260,easing:'ease-out'});
+      drift.onfinish = drift.oncancel = () => star.remove();
+    }
+  }
+  hero.addEventListener('pointermove',sparkle,{passive:true});
+  hero.addEventListener('pointerdown',sparkle,{passive:true});
+
+  // Pre-written samples only. The demo never calls a translation provider.
   const samples = {
     en: ['英语', 'A Summer in the Valley', 'The morning breeze turns a page.', 'Every book opens a little window.', 'Beyond it, a whole new world awaits.'],
     zh: ['中文（简体）', '山谷里的夏天', '清晨的微风翻过一页书。', '每本书都为你打开一扇小窗。', '窗外，有个崭新的世界等着你。'],
@@ -68,8 +105,7 @@ if (onHome) {
   const popup = q('#popup');
   const to = q('#to');
   const translation = q('#translation');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let selected = 1, language = 'en', timer;
+  let selected = 1, timer;
 
   function place() {
     const line = lines[selected];
@@ -83,6 +119,7 @@ if (onHome) {
   }
   function dismiss() {
     clearInterval(timer);
+    translation.removeAttribute('aria-busy');
     popup.hidden = true;
     mark.hidden = false;
     mark.setAttribute('aria-expanded', 'false');
@@ -94,7 +131,7 @@ if (onHome) {
     dismiss();
   }
   function switchSource(lang) {
-    language = lang;
+    const changed = q('#lines').lang !== lang;
     const [,title,...text] = samples[lang];
     q('#story-title').lang = q('#lines').lang = lang;
     q('#story-title').textContent = title;
@@ -107,12 +144,17 @@ if (onHome) {
     }
     to.value = lang === 'zh' ? 'en' : 'zh';
     selectSentence(selected);
+    if (changed && !reduced.matches && page.animate) {
+      page.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+        {duration:240,easing:'ease-out'});
+    }
   }
   function streamExample() {
     clearInterval(timer);
     translation.lang = to.value;
     const text = samples[to.value][selected + 2];
     if (reduced.matches) {
+      translation.removeAttribute('aria-busy');
       translation.textContent = text;
       return;
     }

@@ -10,13 +10,14 @@
   <title>轻译 · Microsoft Edge 划词翻译扩展</title>
   <link rel="canonical" href="https://mstzzz.github.io/qingyi-edge/">
   <link rel="icon" type="image/svg+xml" href="./assets/logo.svg">
-  <link rel="preload" as="image" href="./assets/valley.webp">
+  <script src="./assets/theme.js"></script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="轻译 · Microsoft Edge 划词翻译扩展">
   <meta property="og:description" content="选中文字，轻点图标，在原文旁看译文。轻译是为 Microsoft Edge 打造的划词翻译扩展，支持中英互译、19 种目标语言、硅基流动和 DeepSeek。">
   <meta property="og:image" content="https://mstzzz.github.io/qingyi-edge/assets/valley.webp">
   <meta property="og:url" content="https://mstzzz.github.io/qingyi-edge/">
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/themes.css">
   <script defer src="./assets/site.js"></script>
 </head>
 <body id="home" class="landing">
@@ -31,6 +32,16 @@
         <a href="#faq">常见问题</a>
         <a href="./privacy/">隐私政策</a>
       </nav>
+      <button type="button" class="theme" role="switch" aria-checked="false" aria-label="深色模式" title="切换到深色模式" hidden>
+        <svg aria-hidden="true" viewBox="0 0 64 34" width="64" height="34">
+          <path class="clouds" fill="#fff" d="M30 24a5 5 0 0 1 6-5 8 8 0 0 1 15-2 6 6 0 0 1 8 7Z M38 10a3 3 0 0 1 3-3 4 4 0 0 1 7 1 2 2 0 0 1 2 2Z"/>
+          <path class="stars" fill="#fff3bf" d="m16 7 1.4 4.6L22 13l-4.6 1.4L16 19l-1.4-4.6L10 13l4.6-1.4Z M28 17l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z M24 8h2v2h-2z M12 23h2v2h-2z"/>
+          <g class="orb">
+            <circle cx="17" cy="17" r="10.5" fill="#ffda59"/>
+            <circle class="shade" cx="21" cy="13" r="9"/>
+          </g>
+        </svg>
+      </button>
       <a class="github" href="https://github.com/MstZzz/qingyi-edge" target="_blank" rel="noopener noreferrer"><svg class="i i-gh" viewBox="0 0 24 24" aria-hidden="true"><path stroke="none" fill="currentColor" d="M12 .7A11.55 11.55 0 0 0 8.35 23.2c.58.1.79-.25.79-.56v-2.15c-3.22.7-3.9-1.37-3.9-1.37-.52-1.34-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.37.96.11-.75.41-1.26.74-1.55-2.57-.29-5.27-1.28-5.27-5.71 0-1.27.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.18 1.19a11.14 11.14 0 0 1 5.79 0c2.21-1.5 3.18-1.19 3.18-1.19.63 1.6.23 2.78.11 3.07a4.46 4.46 0 0 1 1.2 3.11c0 4.44-2.7 5.41-5.28 5.7.42.36.78 1.06.78 2.15v3.17c0 .31.21.67.8.56A11.55 11.55 0 0 0 12 .7Z"/></svg> GitHub <svg class="i i-out" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg></a>
       <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="打开导航"><svg class="i i-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg><svg class="i i-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
     </div>
@@ -38,7 +49,9 @@
   <main id="main">
     <section class="hero" aria-labelledby="headline">
       <div class="landscape" aria-hidden="true">
-        <img src="./assets/valley.webp" alt="" width="1921" height="819" fetchpriority="high">
+        <img src="./assets/valley.webp" alt="" width="1921" height="819">
+        <img class="moonlit" src="./assets/moonlit.webp" alt="" width="1920" height="819">
+        <i class="meteor"></i>
         <svg class="flight" viewBox="0 0 258 132" fill="none">
           <path d="M4 110C52 118 120 106 132 68C146 26 87 48 100 78C119 119 209 58 253 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 8"/>
         </svg>

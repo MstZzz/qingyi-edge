@@ -1,0 +1,169 @@
+/* The switch is a miniature sky, with a larger hit area than the painting. */
+.theme {
+  flex:none;width:64px;height:44px;display:grid;place-items:center;border-radius:30px;
+}
+.theme svg {
+  border-radius:30px;background:linear-gradient(155deg,#78bcff,#bfebff);
+  box-shadow:inset 0 0 0 1px #3971c332,inset 0 2px 4px #2369ba30,0 2px 4px #316fc411;
+  transition:box-shadow .24s;
+}
+.theme .orb { filter:drop-shadow(0 0 2px #fff6ab) }
+.theme .orb circle:first-child { stroke:#fff4b8;stroke-width:1.5 }
+.theme .shade,.theme .stars {opacity:0}
+.theme .orb {transition:transform .35s cubic-bezier(.22,.85,.32,1)}
+.theme .shade,.theme .stars,.theme .clouds {transition:opacity .2s}
+.theme:hover svg {box-shadow:0 0 0 4px #5287ff24,inset 0 0 0 1px #5287ff44}
+.theme:active { transform:scale(.95) }
+.theme[aria-checked=true] svg {
+  background:#25458c;box-shadow:inset 0 0 0 1px #ffffff3d,inset 0 2px 4px #05173359,0 0 15px #538cff30;
+}
+.theme[aria-checked=true] .orb {transform:translateX(30px);filter:none}
+.theme[aria-checked=true] .orb circle:first-child {fill:#ffe89a;stroke:none}
+.theme[aria-checked=true] .shade {opacity:1;fill:#25458c}
+.theme[aria-checked=true] .clouds {opacity:0}
+.theme[aria-checked=true] .stars {opacity:1}
+@media (max-width:990px) {
+  .theme { width:56px }
+}
+@media (max-width:390px) {
+  .bar {gap:9px}
+  .theme {width:51px}
+}
+
+/* Daybreak / nightfall starts at the switch, including keyboard activations. */
+::view-transition { pointer-events:none }
+::view-transition-group(root),::view-transition-old(root),::view-transition-new(root) {
+  animation:none;mix-blend-mode:normal;
+}
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-new(root) {animation:sky-change .63s cubic-bezier(.32,.04,.2,1) both}
+  @keyframes sky-change {
+    from {clip-path:circle(0 at var(--origin))}
+    to {clip-path:circle(var(--radius) at var(--origin))}
+  }
+}
+
+@media screen {
+  :root[data-theme=dark] {
+    color-scheme:dark;
+    --ink:#eef4ff;
+    --muted:#b5c6e3;
+    --blue:#9fbeff;
+    --line:#283c60;
+    --paper:#0a142a;
+    --sky:#04143d;
+    --gold:#ffdf8d;
+    background:var(--paper);
+  }
+  [data-theme=dark] {
+    & ::selection {background:#3b5fac;color:white}
+    & :focus-visible {outline-color:var(--gold)}
+    & .mast.scrolled,& .mast.expanded {
+      background:#0b1932eb;box-shadow:0 1px 0 #96bbff1a,0 4px 25px #02091c20;
+    }
+    & .bar nav a::after {background:var(--gold)}
+    & .bar nav [aria-current],& .bar nav a:hover {color:var(--gold)}
+    & .github,& .secondary {background:#182e58c9;border-color:#b7d1ff50;color:#eff5ff}
+    & .github:hover,& .secondary:hover {background:#254585;box-shadow:0 4px 20px #02091c50}
+    & .hero,& .policy-hero {background:var(--sky)}
+    & .landscape img:first-child,& .flight {display:none}
+    & .moonlit {display:block}
+    & .hero .landscape::after {
+      background:linear-gradient(var(--sky),transparent 17%),
+        linear-gradient(90deg,#0312388a,transparent 50%),
+        linear-gradient(0deg,#06102838,transparent 18%);
+    }
+    & .release {background:#1b3265b8;border-color:#5271b2aa;color:#c1daff}
+    & .release:hover {background:#1c3b82}
+    & .release .i-spark {color:var(--gold)}
+    & .copy h1,& .policy-hero h1 {color:#f7fbff}
+    & .copy h1 span {color:var(--gold);text-shadow:0 0 34px #ffd67924}
+    & .stroke path:first-child {fill:#82aaff}
+    & .stroke path:last-child {stroke:#759fff}
+    & .copy p,& .policy-hero p {color:#d4e3ff}
+    & .primary {
+      background:linear-gradient(115deg,#527fff,#4858ed);
+      box-shadow:inset 0 1px 0 #ffffff70,0 4px 16px #030d3229,0 0 28px #3f66ff66;
+    }
+    & .primary:hover {box-shadow:0 0 30px #6288ffb3}
+    & .meteor {
+      display:block;position:absolute;left:46%;top:21%;width:9%;height:2px;border-radius:80%;
+      transform:rotate(-24deg);background:linear-gradient(90deg,#fffbdc,#ffde8c80,transparent);
+      filter:drop-shadow(0 0 4px gold);opacity:0;animation:meteor 10s ease-in-out 1.1s infinite;
+    }
+    & .g1 {left:59%;top:43%;width:1%}
+    & .g2 {left:46.5%;top:29%;width:.83%}
+    & .g3 {left:66.2%;top:49%;width:1.2%}
+    & .spot {background-image:url("starlit-spots.webp");mix-blend-mode:screen}
+    & .demo {
+      background:radial-gradient(ellipse at 81% 90%,#17405b7a,transparent 55%),
+        linear-gradient(125deg,#102448,#172f60 70%,#142e50);
+      border-color:#254572;
+    }
+    & .demo-intro small,& .chrome div {color:var(--muted)}
+    & .languages {background:#07172f9e}
+    & .languages::before {background:#345694;box-shadow:inset 0 0 0 1px #668bdb66,0 2px 6px #04091240}
+    & .languages button {color:#b3c6eb}
+    & .languages [aria-pressed=true],& .languages button:hover {color:white}
+    & .reader {background:#111f39;border-color:#36537f;box-shadow:0 20px 46px -12px #000b2678}
+    & .chrome {background:#192d4c;border-color:var(--line)}
+    & .ribbon {background:#4168d1}
+    & #lines {color:#cad9f1}
+    & #lines button:hover {background:#1c3257;color:#fff}
+    & #lines [aria-pressed=true] {background:#304f8d;box-shadow:3px 0 #304f8d,-3px 0 #304f8d;color:#fff}
+    & #mark {background:#485ecf;box-shadow:0 0 0 2px #9cb5ff8c,0 4px 14px #0b1630}
+    & #popup {box-shadow:0 12px 36px #030b1e80;border-color:#ffffff40}
+    & .number {background:#1f345f;color:#afccff}
+    & .steps li:nth-child(2) .number {background:#103939;color:#77e3ce}
+    & .steps li:nth-child(3) .number {background:#423323;color:var(--gold)}
+    & .steps li::before {opacity:.32}
+    & .action {color:var(--blue)}
+    & .action:hover,& .answers a:hover,& .prose a:hover {color:var(--gold)}
+    & #copy {background:#1b3057}
+    & #copy:hover {background:#233f72}
+    & #copy.success {background:#103939;color:#81edd1}
+    & .faq {background:linear-gradient(#0e1c36,var(--paper))}
+    & summary span {color:var(--muted)}
+    & .night {box-shadow:inset 0 55px 52px -25px var(--paper)}
+    & footer {background:#071126}
+
+    & .policy-hero .landscape::after {background:linear-gradient(var(--sky),transparent 27%,transparent 63%,var(--paper))}
+    & .policy-hero::after {background:linear-gradient(transparent,var(--paper))}
+    & .policy-body .toc a {border-color:var(--line)}
+    & .policy-body .toc a:hover,& .policy-body .toc [aria-current] {
+      border-color:#7ca3ff;background:linear-gradient(90deg,#162c54,transparent);
+    }
+    & .prose {color:#c3d3eb}
+    & .prose .summary {background:#14284a}
+    & .prose .summary strong {color:#afc8ff}
+    & .prose a {text-decoration-color:#576e98}
+  }
+}
+@keyframes meteor {
+  0% {transform:rotate(-24deg) translateX(85%) scaleX(.2);opacity:0}
+  4% {opacity:1}
+  11%,100% {transform:rotate(-24deg) translateX(-120%) scaleX(1.2);opacity:0}
+}
+@media screen and (max-width:760px) {
+  [data-theme=dark] .bar nav {background:#0b1932}
+  [data-theme=dark] .hero {
+    background:radial-gradient(ellipse at 50% 65%,#102960,transparent 66%),var(--sky);
+  }
+  [data-theme=dark] .hero .landscape::after {background:linear-gradient(#0d2355,transparent 24%)}
+  [data-theme=dark] .hero::before {
+    content:"";position:absolute;inset:0 0 42%;z-index:-1;opacity:.55;
+    background:
+      radial-gradient(1.5px 1.5px at 14% 32%,white,transparent),
+      radial-gradient(2px 2px at 75% 24%,#ffdd92,transparent),
+      radial-gradient(1.5px 1.5px at 18% 60%,#bcd4ff,transparent),
+      radial-gradient(2px 2px at 89% 48%,white,transparent);
+    background-size:225px 190px,285px 265px,259px 225px,302px 280px;
+  }
+  [data-theme=dark] .meteor {left:64%;top:27%;width:7%}
+  [data-theme=dark] .night::before {background:linear-gradient(var(--paper),#031e64 147px,transparent 195px)}
+}
+@media (forced-colors:active) {
+  .theme svg { border:1px solid ButtonText }
+  .theme[aria-checked=true] .orb circle:first-child {fill:Highlight}
+  .theme[aria-checked=true] .shade {fill:Canvas}
+}
