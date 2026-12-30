@@ -10,7 +10,7 @@
 </head>
 <body>
   <main>
-    <header><img src="icons/128.png" width="36" height="36" alt="">星羽轻译 <span>v1.3.0</span></header>
+    <header><img src="icons/128.png" width="36" height="36" alt="">星羽轻译 <span>v1.3.1</span></header>
     <h1>隐私政策</h1>
     <div class="summary"><strong>仅划词不会发送原文。</strong> 点击翻译后，所选文字会直接发往你指定的翻译服务商。星羽轻译不保存翻译历史。本政策适用于 MstZzz 提供的星羽轻译（原名「轻译」）扩展。</div>
         <section id="selection">
@@ -27,7 +27,7 @@
             <li><strong>翻译指令、语言和模型参数</strong>，用于确定译文的语言、格式及输出方式。</li>
             <li><strong>对应服务商的 API Key</strong>，通过请求头发送给该服务商，用于身份验证及用量结算。</li>
           </ul>
-          <p>在 v1.3.0 中，测试前也须先勾选所选服务商的数据处理授权。点击「测试连接」时，星羽轻译会用当前输入的密钥和模型请求翻译固定英文样例 <code>Hello</code>，不发送网页选区，也不会自动保存设置。翻译与测试都可能产生 API 费用。关闭弹窗不能撤回已发送的内容。</p>
+          <p>从 v1.3.0 起，测试前也须先勾选所选服务商的数据处理授权。点击「测试连接」时，星羽轻译会用当前输入的密钥和模型请求翻译固定英文样例 <code>Hello</code>，不发送网页选区，也不会自动保存设置。翻译与测试都可能产生 API 费用。关闭弹窗不能撤回已发送的内容。</p>
         </section>
         <section id="providers">
           <h2>第三方服务</h2>
@@ -41,7 +41,7 @@
         <section id="storage">
           <h2>本地存储与删除</h2>
           <p>从 v1.3.0 起，新密钥默认使用 <code>chrome.storage.session</code>，结束浏览器会话或重新加载扩展后失效。主动勾选长期保存后，密钥才写入 <code>chrome.storage.local</code>，不额外加密。两家服务商的密钥分别管理。服务商选择、授权状态、设置版本标识、模型和语言偏好保存在本机。内容脚本不能直接读取密钥，扩展不通过浏览器同步这些设置。</p>
-          <p>轻译 v1.2.0 及更早版本把保存的密钥留在扩展本地存储，划词时可直接读取选区。升级到 v1.3.0 后，已有的本机密钥会保留，但需要重新确认授权。取消长期保存并重新保存可切换为会话密钥。</p>
+          <p>轻译 v1.2.0 及更早版本把保存的密钥留在扩展本地存储，划词时可直接读取选区。升级到 v1.3.0 或更高版本后，已有的本机密钥会保留，但需要重新确认授权。取消长期保存并重新保存可切换为会话密钥。</p>
           <p>选中文字和译文仅用于当前交互，扩展不将其写入历史记录。设置保留到你修改、清除或卸载扩展为止。</p>
           <ul>
             <li>要删除密钥，请在设置中选择对应服务商，清空 API Key，然后点击「清除该密钥并保存」。这会停用网页翻译。</li>
@@ -53,10 +53,10 @@
 
         <section id="contact">
           <h2>政策更新与联系</h2>
-          <p>如果星羽轻译的数据处理方式发生变化，开发者会在公开隐私页更新政策和生效日期。你可以在 <a href="https://github.com/MstZzz/qingyi-edge/commits/main/docs/privacy/index.html">修订记录</a>中查看变更。</p>
-          <p>如有关于本政策或扩展数据处理的疑问，可通过 <a href="https://github.com/MstZzz/qingyi-edge/issues/new">GitHub Issues 联系项目维护者 MstZzz</a>。该渠道公开可见，请只描述问题类型，<strong>不要提交密钥、私人原文或包含个人信息的截图</strong>。</p>
+          <p>如果星羽轻译的数据处理方式发生变化，开发者会在公开隐私页更新政策和生效日期。你可以在 <a href="https://github.com/MstZzz/starplume-translate/commits/main/docs/privacy/index.html">修订记录</a>中查看变更。</p>
+          <p>如有关于本政策或扩展数据处理的疑问，可通过 <a href="https://github.com/MstZzz/starplume-translate/issues/new">GitHub Issues 联系项目维护者 MstZzz</a>。该渠道公开可见，请只描述问题类型，<strong>不要提交密钥、私人原文或包含个人信息的截图</strong>。</p>
         </section>
-    <p><a href="https://mstzzz.github.io/qingyi-edge/privacy/" rel="noopener noreferrer" target="_blank">查看官网隐私政策 ↗</a></p>
+    <p><a href="https://mstzzz.github.io/starplume-translate/privacy/" rel="noopener noreferrer" target="_blank">查看官网隐私政策 ↗</a></p>
   </main>
 </body>
 </html>

@@ -1,14 +1,14 @@
 <!-- 发布新版时，请将安装包以 QingYi-Edge.zip 的固定文件名附加到 Release，以保持下载直链可用。 -->
 <div align="center">
   <img src="icons/128.png" alt="" width="88" height="88">
-  <h1>星羽轻译</h1>
+  <h1>星羽轻译 · StarPlume Translate</h1>
   <p><strong>Edge 划词翻译，在原文旁直接看译文。</strong></p>
   <p>
-    <a href="https://github.com/MstZzz/qingyi-edge/releases/latest/download/QingYi-Edge.zip"><strong>下载最新版（ZIP）</strong></a>
-    · <a href="https://mstzzz.github.io/qingyi-edge/">星羽轻译官网</a>
-    · <a href="https://github.com/MstZzz/qingyi-edge/releases">版本记录</a>
+    <a href="https://github.com/MstZzz/starplume-translate/releases/latest/download/QingYi-Edge.zip"><strong>下载最新版（ZIP）</strong></a>
+    · <a href="https://mstzzz.github.io/starplume-translate/">星羽轻译官网</a>
+    · <a href="https://github.com/MstZzz/starplume-translate/releases">版本记录</a>
     · <a href="安装与使用.txt">完整使用说明</a>
-    · <a href="https://mstzzz.github.io/qingyi-edge/privacy/">隐私政策</a>
+    · <a href="https://mstzzz.github.io/starplume-translate/privacy/">隐私政策</a>
   </p>
 </div>
 
@@ -20,7 +20,7 @@
 
 ## 快速上手
 
-**v1.3.0 支持本地体验。** 在设置中点「立即体验」，选中一整句英文、中文或日文，再点蓝色图标。例句和译文都包含在安装包内，无需密钥或联网。
+**无需密钥即可体验。** 在设置中点「立即体验」，选中一整句英文、中文或日文，再点蓝色图标。例句和译文都包含在安装包内，离线也能用。
 
 1. **下载并解压。** 把 ZIP 解压到准备长期保留的文件夹，无需编译。
 2. **加载扩展。** 在 Edge 打开 `edge://extensions/`，开启「开发人员模式」，点击「加载解压缩的扩展」，选择直接包含 `manifest.json` 的文件夹。
