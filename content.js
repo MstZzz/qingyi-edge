@@ -2,6 +2,11 @@
   "use strict";
   if (!document.documentElement || document.contentType === "application/pdf") return;
 
+  const demo = location.protocol === "chrome-extension:" && location.pathname === "/demo.html";
+  let revision = null;
+  let stateRequest = 0;
+  let exampleTimer;
+
   const styles = `
     :host {
       all: initial !important;
@@ -174,7 +179,12 @@
     const label = element(parent, "label");
     const select = element(label, "select", auto ? "source" : "target");
     select.setAttribute("aria-label", auto ? "原文语言" : "目标语言");
-    QingYi.languageOptions(select, auto);
+    if (demo) {
+      if (auto) select.add(new Option("自动检测", "auto"));
+      for (const code of XingyuDemo.codes) select.add(new Option(QingYi.languages[code], code));
+    } else {
+      QingYi.languageOptions(select, auto);
+    }
     label.append(icon("down", 14));
     select.addEventListener("change", e => {
       if (e.isTrusted && current) translate();
@@ -272,6 +282,7 @@
     if (open(mark)) mark.hidePopover();
   }
   function cancel() {
+    clearInterval(exampleTimer);
     if (!port) return;
     const old = port;
     port = null;
@@ -315,6 +326,36 @@
   function contextError() {
     showNote("扩展已更新或连接中断，请刷新网页后重试。");
   }
+  function showExample(useDefault) {
+    const sample = XingyuDemo.lookup(current.text);
+    if (!sample) return showNote("体验模式仅支持下方例句，请完整选中一句原文。");
+    if (useDefault) target.value = sample.code === "zh-Hans" ? "en" : "zh-Hans";
+    if (source.value !== "auto" && source.value !== sample.code) {
+      return showNote("这句例文的语言是" + QingYi.languages[sample.code] + "，请选择自动检测或对应语言。");
+    }
+    const text = sample.row[target.value];
+    if (!text) return;
+    note.hidden = settings.hidden = true;
+    source.disabled = target.disabled = false;
+    result.lang = target.value;
+    result.textContent = "";
+    const chars = Array.from(text);
+    const display = () => {
+      result.textContent += chars.shift();
+      if (!chars.length) {
+        clearInterval(exampleTimer);
+        body.setAttribute("aria-busy", "false");
+      }
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      result.textContent = text;
+      body.setAttribute("aria-busy", "false");
+    } else {
+      body.setAttribute("aria-busy", "true");
+      exampleTimer = setInterval(display, 26);
+    }
+    placePanel();
+  }
   function translate(useDefault = false) {
     cancel();
     body.scrollTop = 0;
@@ -322,6 +363,8 @@
       showNote("选中文字过长，请每次选择 " + QingYi.maxChars + " 个字符以内。");
       return;
     }
+    if (demo) return showExample(useDefault);
+    if (!revision) return close();
     showNote("正在翻译…", false, true);
     source.disabled = target.disabled = useDefault;
     const output = document.createTextNode("");
@@ -358,7 +401,7 @@
             break;
         }
       });
-      channel.postMessage({ text: current.text, source: source.value, target: useDefault ? "" : target.value });
+      channel.postMessage({ revision, text: current.text, source: source.value, target: useDefault ? "" : target.value });
     } catch {
       cancel();
       contextError();
@@ -369,7 +412,7 @@
     let field = document.activeElement;
     if (field === host) return;
     while (field?.shadowRoot?.activeElement) field = field.shadowRoot.activeElement;
-    let text, rect;
+    let text, rect, beside = false;
     if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) {
       if (!["text", "search", "textarea"].includes(field.type) ||
           /password|one-time-code|cc-|username|webauthn/i.test(field.autocomplete)) return;
@@ -398,14 +441,22 @@
         if (distance < best) { rect = r; best = distance; }
         if (!point || best < 1) break;
       }
+      // Keep the next line readable when a short selection ends in free space.
+      // Probe layout only. Never read the characters following the selection.
+      if (rect && rects.length === 1 && rect.right + 47 <= document.documentElement.clientWidth) {
+        const y = (rect.top + rect.bottom) / 2;
+        const caret = document.caretPositionFromPoint?.(rect.right + 37, y)?.getClientRect?.();
+        beside = demo || !!(caret && Math.abs(caret.x - rect.right) < 3 && y >= caret.top && y <= caret.bottom);
+      }
     }
     if (!text || !rect) return;
     const x = clamp(point?.x ?? rect.right, rect.left, rect.right);
     const tooLong = text.length > QingYi.maxChars * 2 || Array.from(text).length > QingYi.maxChars;
-    return { text: tooLong ? "" : text, tooLong, x, left: rect.left, top: rect.top, bottom: rect.bottom };
+    return { text: tooLong ? "" : text, tooLong, x, beside, right: rect.right, left: rect.left, top: rect.top, bottom: rect.bottom };
   }
   function inspect(point) {
     if (!window.chrome?.runtime?.id || innerWidth < 55 || innerHeight < 50) return;
+    if (demo ? !document.getSelection()?.anchorNode?.parentElement?.closest("#sentences") : !revision) return hideMark();
     const selected = selectionAt(point);
     if (!selected) return hideMark();
     if (!pinned) close();
@@ -413,8 +464,29 @@
     pending = selected;
     if (!open(mark)) mark.showPopover();
     const { x, top, bottom } = selected;
+    if (selected.beside) return position(mark, selected.right + 6, (top + bottom) / 2 - 16);
     const y = bottom + 48 <= innerHeight || top < 48 ? bottom + 6 : top - 38;
     position(mark, x + 6, y);
+  }
+
+  // The page gets only an opaque activation ID. Deauthorize before every refresh,
+  // including when a page comes back from the browser's back/forward cache.
+  async function refresh() {
+    const request = ++stateRequest;
+    revision = null;
+    close();
+    try {
+      const id = await chrome.runtime.sendMessage({ type: "state" });
+      if (request === stateRequest && typeof id === "string") revision = id;
+    } catch { /* An unloaded extension stays inactive. */ }
+  }
+  if (!demo) {
+    chrome.runtime.onMessage.addListener(message => {
+      if (message.type === "refresh") refresh();
+    });
+    window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+    window.addEventListener("pagehide", () => { stateRequest++; revision = null; });
+    refresh();
   }
 
   // Selection itself stays in this isolated script. Only the trusted button click opens a port.
@@ -427,13 +499,13 @@
     else hideMark();
   }, true);
   window.addEventListener("pointerup", e => {
-    if (!e.isTrusted || e.button !== 0 || inside || e.target === host) return;
+    if ((!demo && !revision) || !e.isTrusted || e.button !== 0 || inside || e.target === host) return;
     clearTimeout(timer);
     const point = { x: e.clientX, y: e.clientY };
     timer = setTimeout(() => inspect(point), 28);
   }, true);
   window.addEventListener("keyup", e => {
-    if (!e.isTrusted || e.target === host) return;
+    if ((!demo && !revision) || !e.isTrusted || e.target === host) return;
     if ((e.shiftKey && /^(Arrow|End|Home|Page)/.test(e.key)) ||
         ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a")) {
       clearTimeout(timer);

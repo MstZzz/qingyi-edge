@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7fbff">
-  <meta name="description" content="了解轻译如何处理选中文字、API Key 和翻译请求，以及如何管理本地数据。">
+  <meta name="description" content="了解星羽轻译如何处理选中文字、API Key 和翻译请求，以及如何管理本地数据。">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; connect-src 'none'; form-action 'none'">
-  <title>隐私政策 · 轻译</title>
+  <title>隐私政策 · 星羽轻译</title>
   <link rel="canonical" href="https://mstzzz.github.io/qingyi-edge/privacy/">
   <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
   <script src="../assets/theme.js"></script>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="隐私政策 · 轻译">
-  <meta property="og:description" content="了解轻译如何处理选中文字、API Key 和翻译请求，以及如何管理本地数据。">
+  <meta property="og:title" content="隐私政策 · 星羽轻译">
+  <meta property="og:description" content="了解星羽轻译如何处理选中文字、API Key 和翻译请求，以及如何管理本地数据。">
   <meta property="og:image" content="https://mstzzz.github.io/qingyi-edge/assets/valley.webp">
   <meta property="og:url" content="https://mstzzz.github.io/qingyi-edge/privacy/">
   <link rel="stylesheet" href="../assets/styles.css">
@@ -24,7 +24,7 @@
   <a class="skip" href="#main">跳到正文</a>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="../" aria-label="轻译首页"><img src="../assets/logo.svg" width="40" height="40" alt="">轻译</a>
+      <a class="brand" href="../" aria-label="星羽轻译首页"><img src="../assets/logo.svg" width="40" height="40" alt="">星羽轻译</a>
       <nav aria-label="主导航" id="nav">
         <a href="../#home">首页</a>
         <a href="../#demo">互动演示</a>
@@ -53,7 +53,7 @@
         <img class="moonlit" src="../assets/moonlit.webp" width="1920" height="819" alt="">
       </div>
       <div class="wrap">
-        <div class="kicker"><svg class="i i-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>轻译 · Microsoft Edge 扩展</div>
+        <div class="kicker"><svg class="i i-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>星羽轻译 · Microsoft Edge 扩展</div>
         <h1>隐私政策</h1>
         <p>生效日期 <time datetime="2026-12-30">2026 年 12 月 30 日</time><span class="publisher">MstZzz</span></p>
       </div>
@@ -68,21 +68,22 @@
         <a href="#contact"><small>06</small>政策更新与联系</a>
       </nav>
       <article class="prose">
-        <div class="summary"><strong>仅划词不会发送原文。</strong> 点击翻译后，所选文字会直接发往你指定的翻译服务商。轻译不保存翻译历史。本政策适用于 MstZzz 提供的轻译扩展及本网站。</div>
+        <div class="summary"><strong>仅划词不会发送原文。</strong> 点击翻译后，所选文字会直接发往你指定的翻译服务商。星羽轻译不保存翻译历史。本政策适用于 MstZzz 提供的星羽轻译（原名「轻译」）扩展及本网站。</div>
         <section id="selection">
           <h2>划词时会发生什么</h2>
-          <p>轻译需要在普通 HTTP 和 HTTPS 网页及其中的框架内运行，才能识别选区和放置翻译图标。选择文字后，扩展在本机读取选中文字和选区位置，临时保留这段文字用于响应点击。单纯划词不会触发翻译请求。</p>
+          <p>从 v1.3.0 起，内置体验页只查询扩展包内的例句和译文，不使用密钥，也不会请求第三方服务。在普通网页上，只有确认服务商、勾选授权并点击「保存并启用」且当前会话或本机有对应密钥时，扩展才开始读取选区。未启用时，网页脚本只向扩展后台确认是否启用，不发送页面内容。</p>
+          <p>星羽轻译需要在普通 HTTP 和 HTTPS 网页及其中的框架内运行，才能识别选区和放置翻译图标。选择文字后，扩展在本机读取选中文字和选区位置，临时保留这段文字用于响应点击。单纯划词不会触发翻译请求。</p>
           <p>选区可能来自网页正文或普通输入框。扩展会跳过密码框及部分标记为敏感用途的输入框，但无法识别所有敏感内容。请勿翻译密码、个人证件信息、未公开的工作资料或其他不应发给服务商的内容。</p>
         </section>
         <section id="translation">
           <h2>翻译与连接测试</h2>
           <p>点击划词图标，或在翻译弹窗中更换语言时，扩展通过 HTTPS 直接请求你在设置中选择的服务商。请求包含以下内容。</p>
           <ul>
-            <li><strong>待翻译的文字</strong>，用于生成译文。轻译不会自动附带网页地址、页面标题、整页正文或浏览历史。若你选中了这些内容，它们会作为原文的一部分发送。</li>
+            <li><strong>待翻译的文字</strong>，用于生成译文。星羽轻译不会自动附带网页地址、页面标题、整页正文或浏览历史。若你选中了这些内容，它们会作为原文的一部分发送。</li>
             <li><strong>翻译指令、语言和模型参数</strong>，用于确定译文的语言、格式及输出方式。</li>
             <li><strong>对应服务商的 API Key</strong>，通过请求头发送给该服务商，用于身份验证及用量结算。</li>
           </ul>
-          <p>点击「测试连接」时，轻译会用当前输入的密钥和模型请求翻译固定英文样例 <code>Hello</code>，不发送网页选区，也不会自动保存设置。翻译与测试都可能产生 API 费用。关闭弹窗不能撤回已发送的内容。</p>
+          <p>在 v1.3.0 中，测试前也须先勾选所选服务商的数据处理授权。点击「测试连接」时，星羽轻译会用当前输入的密钥和模型请求翻译固定英文样例 <code>Hello</code>，不发送网页选区，也不会自动保存设置。翻译与测试都可能产生 API 费用。关闭弹窗不能撤回已发送的内容。</p>
         </section>
         <section id="providers">
           <h2>第三方服务</h2>
@@ -91,15 +92,17 @@
             <li><a href="https://api-docs.siliconflow.cn/docs/legals/privacy-policy">硅基流动隐私政策</a> · <code>api.siliconflow.cn</code></li>
             <li><a href="https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html">DeepSeek 开放平台隐私政策</a> · <code>api.deepseek.com</code></li>
           </ul>
-          <p>轻译不出售个人信息，不利用选中文字做广告、用户画像或模型训练。第三方平台的处理遵循相应的服务条款和隐私政策。</p>
+          <p>星羽轻译不出售个人信息，不利用选中文字做广告、用户画像或模型训练。第三方平台的处理遵循相应的服务条款和隐私政策。</p>
         </section>
         <section id="storage">
           <h2>本地存储与删除</h2>
-          <p>点击「保存设置」后，扩展使用 <code>chrome.storage.local</code> 在当前浏览器配置中保存服务商名称、两个服务商各自的密钥和模型、目标语言等偏好。扩展限制网页内容脚本直接读取此存储，不额外加密，也不经由扩展同步至其他设备。请妥善保护你的设备和浏览器账户。</p>
+          <p>从 v1.3.0 起，新密钥默认使用 <code>chrome.storage.session</code>，结束浏览器会话或重新加载扩展后失效。主动勾选长期保存后，密钥才写入 <code>chrome.storage.local</code>，不额外加密。两家服务商的密钥分别管理。服务商选择、授权状态、设置版本标识、模型和语言偏好保存在本机。内容脚本不能直接读取密钥，扩展不通过浏览器同步这些设置。</p>
+          <p>轻译 v1.2.0 及更早版本把保存的密钥留在扩展本地存储，划词时可直接读取选区。升级到 v1.3.0 后，已有的本机密钥会保留，但需要重新确认授权。取消长期保存并重新保存可切换为会话密钥。</p>
           <p>选中文字和译文仅用于当前交互，扩展不将其写入历史记录。设置保留到你修改、清除或卸载扩展为止。</p>
           <ul>
-            <li>要删除密钥，请在设置中选择对应服务商，清空 API Key，然后点击「清除该密钥并保存」。如使用过两家服务，请分别操作。</li>
-            <li>要停止在某个网站使用轻译，可在 Edge 的扩展管理页限制站点访问权限。要清除扩展的全部本地设置，可卸载扩展。</li>
+            <li>要删除密钥，请在设置中选择对应服务商，清空 API Key，然后点击「清除该密钥并保存」。这会停用网页翻译。</li>
+            <li>点击「撤回授权并清除全部密钥」可同时删除两家服务商在扩展中的密钥，停止网页划词，取消尚在进行的翻译或测试请求。已发出的数据无法收回。重新启用须再次授权。</li>
+            <li>要停止在某个网站使用星羽轻译，可在 Edge 的扩展管理页限制站点访问权限。要清除扩展的全部本地设置，可卸载扩展。</li>
             <li>删除本地密钥不会使它在服务商处失效。如需撤销密钥，请前往对应服务商的控制台。对于已发送的数据，请向该服务商申请查阅或删除。</li>
           </ul>
         </section>
@@ -111,16 +114,16 @@
         </section>
         <section id="contact">
           <h2>政策更新与联系</h2>
-          <p>如果轻译的数据处理方式发生变化，开发者会在本页更新政策和生效日期。你可以在 <a href="https://github.com/MstZzz/qingyi-edge/commits/main/docs/privacy/index.html">修订记录</a>中查看变更。</p>
+          <p>如果星羽轻译的数据处理方式发生变化，开发者会在本页更新政策和生效日期。你可以在 <a href="https://github.com/MstZzz/qingyi-edge/commits/main/docs/privacy/index.html">修订记录</a>中查看变更。</p>
           <p>如有关于本政策或扩展数据处理的疑问，可通过 <a href="https://github.com/MstZzz/qingyi-edge/issues/new">GitHub Issues 联系项目维护者 MstZzz</a>。该渠道公开可见，请只描述问题类型，<strong>不要提交密钥、私人原文或包含个人信息的截图</strong>。</p>
         </section>
-        <p class="back"><a href="../">返回轻译首页</a></p>
+        <p class="back"><a href="../">返回星羽轻译首页</a></p>
       </article>
     </div>
   </main>
   <footer>
     <div class="wrap footer-inner">
-      <a class="brand" href="../" aria-label="轻译首页"><img src="../assets/logo.svg" width="40" height="40" alt="">轻译</a>
+      <a class="brand" href="../" aria-label="星羽轻译首页"><img src="../assets/logo.svg" width="40" height="40" alt="">星羽轻译</a>
       <span>© 2026 MstZzz</span>
       <nav aria-label="页脚导航">
         <a href="https://github.com/MstZzz/qingyi-edge/releases">版本记录</a><a href="https://github.com/MstZzz/qingyi-edge/issues">问题反馈</a><a href="../privacy/">隐私政策</a>

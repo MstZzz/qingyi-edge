@@ -31,7 +31,20 @@ const QingYi = (() => {
   // v1.0 saved the default model as a literal ID. Resolve it on read, without
   // rewriting keys or preventing a user from explicitly selecting it again.
   async function preferences() {
-    const prefs = await chrome.storage.local.get(["provider", "target", "targetMode", ...Object.keys(services)]);
+    const names = Object.keys(services);
+    const [prefs, temporary] = await Promise.all([
+      chrome.storage.local.get(["provider", "target", "targetMode", "grant", "revision", ...names]),
+      chrome.storage.session.get(names)
+    ]);
+    for (const name of names) {
+      const entry = prefs[name];
+      if (!entry) continue;
+      // Old versions stored the key on disk. Keep it until the user changes this choice.
+      entry.remember = !!entry.key;
+      if (!entry.remember && entry.sessionId && temporary[name]?.id === entry.sessionId) {
+        entry.key = temporary[name].key;
+      }
+    }
     // Earlier versions saved Simplified Chinese even when the default was untouched.
     if (!prefs.targetMode && prefs.target === "zh-Hans") prefs.target = "smart";
     const sf = prefs.siliconflow;

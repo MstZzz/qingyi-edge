@@ -3,23 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>轻译 · 翻译设置</title>
+  <meta name="referrer" content="no-referrer">
+  <title>星羽轻译 · 翻译设置</title>
   <link rel="icon" href="icons/32.png">
   <link rel="stylesheet" href="settings.css">
   <script src="common.js" defer></script>
   <script src="settings.js" defer></script>
 </head>
 <body>
+  <aside aria-label="星羽轻译介绍">
+    <div class="caption"><span>星羽轻译</span><h2>轻轻一划，<br>读懂世界。</h2></div>
+  </aside>
   <main>
     <header>
       <img alt="" src="icons/128.png" width="36" height="36">
-      <h1>轻译</h1><span class="sub">划词翻译</span>
+      <h1>星羽轻译</h1>
       <span id="status" role="status" aria-live="polite">读取中</span>
     </header>
-    <div id="welcome" hidden>
-      <strong>填写 API Key，开始划词翻译</strong>
-      <p>选择服务商后，可点击「获取密钥」前往官网。粘贴密钥，测试连接后保存即可。</p>
-    </div>
+    <a class="demo" href="demo.html" target="_blank" rel="noopener">
+      <span><strong>试试划词翻译</strong><small>本地例句 · 无需 API Key</small></span>
+      <span class="launch">立即体验 →</span>
+    </a>
+    <p id="welcome" hidden></p>
     <form autocomplete="off">
       <fieldset id="controls" disabled>
         <fieldset>
@@ -49,6 +54,7 @@
             </button>
           </div>
         </div>
+        <label class="check remember"><input type="checkbox" id="remember"><span>在本机长期保存密钥（不额外加密）</span></label>
         <div class="field">
           <div class="label-line">
             <label for="model">模型 ID</label>
@@ -63,17 +69,21 @@
             <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
           </div>
         </div>
+        <div class="disclosure">
+          <p>启用后在本机读取网页选区。点击翻译或切换语言会发送选中文字，测试仅发送 Hello。两者均使用密钥向所选服务商鉴权，可能收费。请勿翻译敏感信息。<a href="privacy.html" rel="noopener noreferrer" target="_blank">隐私政策</a></p>
+          <label class="check"><input type="checkbox" id="consent"><span>我同意使用<span id="providerName"></span>按上述方式处理数据</span></label>
+        </div>
         <div class="actions">
           <button id="test" type="button" title="发送 Hello 测试当前密钥和模型，可能产生少量费用">测试连接</button>
           <button id="save" type="submit">保存设置</button>
         </div>
-        <div id="error" role="status" aria-live="polite" hidden></div>
-        <div class="privacy">
-          <svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>
-          <span>密钥仅保存在本机。测试会发送「Hello」，可能产生少量费用，不会自动保存。</span>
-        </div>
       </fieldset>
     </form>
+    <div id="error" role="status" aria-live="polite" hidden></div>
+    <div class="foot">
+      <span id="retention">默认仅本次会话有效</span>
+      <button id="revoke" type="button" hidden>撤回授权并清除全部密钥</button>
+    </div>
   </main>
 </body>
 </html>

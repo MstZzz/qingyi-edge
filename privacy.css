@@ -1,0 +1,17 @@
+body {margin:0;background:#f8faff;color:#273957;font:16px/1.9 "Segoe UI","Microsoft YaHei",sans-serif}
+main {margin:auto;width:min(760px,88vw);padding:54px 0}
+header {display:flex;gap:10px;align-items:center;font-weight:700;font-size:22px}
+header span {margin-left:auto;font-size:14px;color:#6680a0}
+h1,h2 {line-height:1.45;margin:1.35em 0 .6em}
+h1 {font-size:38px}
+h2 {font-size:24px}
+a {color:#355ed9;text-underline-offset:4px}
+code {font-size:.95em;overflow-wrap:anywhere}
+ul {padding-left:21px}
+li {margin-bottom:8px}
+.summary {padding:18px 23px;border-radius:16px;background:#e8f0ff}
+@media (prefers-color-scheme:dark) {
+ body {background:#0a142a;color:#d4e4ff}
+ .summary {background:#14294b}
+ a,header span {color:#a9c8ff}
+}

@@ -425,3 +425,17 @@ footer { background:#081e4b;color:#e1eafe }
   .prose h2 {break-after:avoid}
   .prose {font-size:11pt}
 }
+@media (max-width:430px) {
+  .github {font-size:0;gap:0;padding:8px}
+  .bar .brand {font-size:20px}
+  .footer-inner .brand {font-size:19px}
+  .footer-inner {column-gap:10px}
+}
+@media (max-width:360px) {
+  .bar .brand {gap:5px;font-size:18px}
+  .bar .brand img {width:30px}
+  .footer-inner span {font-size:11px}
+  .footer-inner .brand {font-size:16px}
+  .footer-inner .brand img {width:26px}
+  .footer-inner .to-top {width:32px;height:32px}
+}

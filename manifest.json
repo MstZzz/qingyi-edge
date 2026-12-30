@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "轻译 · 划词翻译",
-  "version": "1.2.0",
-  "description": "在网页上选中文字，点击旁边的图标查看译文。支持 DeepSeek 和硅基流动。",
+  "name": "星羽轻译",
+  "version": "1.3.0",
+  "description": "网页划词翻译，在选区旁查看流式译文。支持中英互译和 19 种目标语言。在线翻译需自备硅基流动或 DeepSeek 密钥，可先离线体验。",
   "icons": {
     "16": "icons/16.png",
     "32": "icons/32.png",
@@ -10,7 +10,7 @@
     "128": "icons/128.png"
   },
   "action": {
-    "default_title": "轻译 · 翻译设置",
+    "default_title": "星羽轻译 · 翻译设置",
     "default_popup": "settings.html",
     "default_icon": {
       "16": "icons/16.png",

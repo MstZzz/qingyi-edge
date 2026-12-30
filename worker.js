@@ -99,6 +99,10 @@ function smartTarget(text) {
 async function translate(input, send, controller, testPrefs) {
   if (!await locked) throw new Notice("无法访问本地设置，请重新加载扩展。");
   const prefs = testPrefs || await QingYi.preferences();
+  if (controller.signal.aborted) throw new Notice("已取消请求。");
+  if (!testPrefs && (!enabled(prefs) || input.revision !== prefs.revision)) {
+    throw new Notice("尚未启用或设置已改变，请重新划词。", true);
+  }
   const provider = QingYi.provider(prefs.provider);
   const service = services[provider];
   const account = prefs[provider] || {};
@@ -148,28 +152,100 @@ function fromTab(sender) {
   return sender?.id === chrome.runtime.id && sender.tab?.id != null;
 }
 
-chrome.runtime.onInstalled.addListener(({ reason }) => {
-  if (reason === "install") chrome.runtime.openOptionsPage();
+const active = new Set();
+let writes = Promise.resolve();
+
+function enabled(prefs) {
+  return !!(prefs.grant && prefs.grant === prefs.provider && prefs[prefs.provider]?.key && prefs.revision);
+}
+function revision(prefs) {
+  return enabled(prefs) ? prefs.revision : null;
+}
+async function refreshPages() {
+  for (const request of active) request.abort();
+  const tabs = await chrome.tabs.query({});
+  for (const tab of tabs) chrome.tabs.sendMessage(tab.id, { type: "refresh" }).catch(() => {});
+}
+
+// Keep writes serialized. A stale options tab must not undo a withdrawal.
+async function change(message) {
+  const prefs = await QingYi.preferences();
+  const id = crypto.randomUUID();
+  if (message.type === "revoke") {
+    const changes = { grant: null, revision: id };
+    for (const name of Object.keys(services)) {
+      if (prefs[name]) changes[name] = { ...prefs[name], key: "", sessionId: null, remember: false };
+    }
+    await chrome.storage.local.set(changes);
+    await Promise.all([refreshPages(), chrome.storage.session.remove(Object.keys(services))]);
+    return { ok: true };
+  }
+  const { provider, model, key, remember, target, consent } = message;
+  if (message.revision !== prefs.revision) return { error: "设置已改变，请重新打开设置页。" };
+  if (!Object.hasOwn(services, provider) || !model ||
+      (key && consent !== true) || (!key && !prefs[provider]?.key)) {
+    return { error: "请核对服务商、密钥和授权。" };
+  }
+  const sessionId = key && !remember ? id : null;
+  const account = { model, key: remember ? key : "", sessionId, useDefaultModel: model === services[provider].model };
+  if (sessionId) await chrome.storage.session.set({ [provider]: { id, key } });
+  await chrome.storage.local.set({
+    revision: id, grant: key ? provider : null, provider, [provider]: account,
+    target: QingYi.target(target), targetMode: "explicit"
+  });
+  if (!sessionId) await chrome.storage.session.remove(provider);
+  await refreshPages();
+  return { ok: true };
+}
+
+chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
+  if (reason === "install" || (reason === "update" && /^1[.][012][.]/.test(previousVersion))) {
+    chrome.runtime.openOptionsPage();
+  }
 });
 
+function testConnection(message, reply) {
+  const { provider, key, model, consent } = message;
+  if (consent !== true || !Object.hasOwn(services, provider) || !key || !model) {
+    reply({ error: "请检查授权、服务商、密钥和模型。" });
+    return;
+  }
+  const controller = new AbortController();
+  active.add(controller);
+  const timeout = setTimeout(() => controller.abort(), 20000);
+  const prefs = { provider, [provider]: { key, model } };
+  translate({ text: "Hello", source: "en", target: "zh-Hans" }, () => {}, controller, prefs)
+    .then(() => reply({ ok: true }), err => reply({ error: err instanceof Notice
+      ? err.message : controller.signal.aborted ? "连接超时或已取消。" : "无法连接服务，请检查网络。" }))
+    .finally(() => { clearTimeout(timeout); active.delete(controller); });
+}
+
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
-  if (message?.type === "test" && sender.id === chrome.runtime.id &&
-      sender.url === chrome.runtime.getURL("settings.html")) {
-    const { provider, key, model } = message;
-    if (!Object.hasOwn(services, provider) || !key || !model) {
-      reply({ error: "请检查服务商、密钥和模型。" });
-      return;
+  if (sender.id !== chrome.runtime.id) return;
+  if (sender.url === chrome.runtime.getURL("settings.html")) {
+    if (message.type === "test") {
+      writes.then(() => chrome.storage.local.get("revision")).then(current => {
+        if (current.revision !== message.revision) return reply({ error: "授权已改变，请重新打开设置。" });
+        testConnection(message, reply);
+      }).catch(() => reply({ error: "无法读取授权状态。" }));
+      return true;
     }
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 20000);
-    const prefs = { provider, [provider]: { key, model } };
-    translate({ text: "Hello", source: "en", target: "zh-Hans" }, () => {}, controller, prefs)
-      .then(() => reply({ ok: true }), err => reply({ error: err instanceof Notice
-        ? err.message : controller.signal.aborted ? "连接超时，请稍后再试。" : "无法连接服务，请检查网络。" }))
-      .finally(() => clearTimeout(timeout));
+    if (message.type === "save" || message.type === "revoke") {
+      writes = writes.then(async () => {
+        if (!await locked) throw new Error();
+        return change(message);
+      }).catch(() => ({ error: "无法更新本机设置，请重新打开设置页。" }));
+      writes.then(reply);
+      return true;
+    }
+  }
+  if (!fromTab(sender)) return;
+  if (message.type === "settings") chrome.runtime.openOptionsPage();
+  if (message.type === "state") {
+    locked.then(async ready => reply(ready ? revision(await QingYi.preferences()) : null))
+      .catch(() => reply(null));
     return true;
   }
-  if (fromTab(sender) && message?.type === "settings") chrome.runtime.openOptionsPage();
 });
 
 chrome.runtime.onConnect.addListener(port => {
@@ -183,11 +259,12 @@ chrome.runtime.onConnect.addListener(port => {
   });
   const start = input => {
     port.onMessage.removeListener(start);
+    active.add(controller);
     translate(input, send, controller).catch(error => {
       if (closed) return;
       const fallback = controller.signal.aborted ? "翻译超时，请稍后再试。" : "无法连接翻译服务，请检查网络后重试。";
       send({ type: "error", message: error instanceof Notice ? error.message : fallback, settings: !!error.settings });
-    });
+    }).finally(() => active.delete(controller));
   };
   port.onMessage.addListener(start);
 });
