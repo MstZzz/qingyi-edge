@@ -4,7 +4,8 @@
   <h1>星羽轻译 · StarPlume Translate</h1>
   <p><strong>Edge 划词翻译，在原文旁直接看译文。</strong></p>
   <p>
-    <a href="https://github.com/MstZzz/starplume-translate/releases/latest/download/QingYi-Edge.zip"><strong>下载最新版（ZIP）</strong></a>
+    <a href="https://microsoftedge.microsoft.com/addons/detail/faalcmeajebogdnbabbggdmhanhchkig"><strong>从 Microsoft Edge 商店安装</strong></a>
+    · <a href="https://github.com/MstZzz/starplume-translate/releases/latest/download/QingYi-Edge.zip"><strong>下载最新版（ZIP）</strong></a>
     · <a href="https://mstzzz.github.io/starplume-translate/">星羽轻译官网</a>
     · <a href="https://github.com/MstZzz/starplume-translate/releases">版本记录</a>
     · <a href="安装与使用.txt">完整使用说明</a>
@@ -22,8 +23,8 @@
 
 **无需密钥即可体验。** 在设置中点「立即体验」，选中一整句英文、中文或日文，再点蓝色图标。例句和译文都包含在安装包内，离线也能用。
 
-1. **下载并解压。** 把 ZIP 解压到准备长期保留的文件夹，无需编译。
-2. **加载扩展。** 在 Edge 打开 `edge://extensions/`，开启「开发人员模式」，点击「加载解压缩的扩展」，选择直接包含 `manifest.json` 的文件夹。
+1. **安装扩展。** 打开 [Edge 商店](https://microsoftedge.microsoft.com/addons/detail/faalcmeajebogdnbabbggdmhanhchkig)，点「获取」，确认添加扩展后跳到第 3 步。
+2. **可选的手动安装方式。** 将 ZIP 解压到长期保留的文件夹。在 Edge 打开 `edge://extensions/`，开启「开发人员模式」，点击「加载解压缩的扩展」，选择直接包含 `manifest.json` 的文件夹。
 3. **配置密钥。** 首次安装会自动打开设置页。在线翻译需自备 API Key。选择服务商、填写密钥并阅读授权说明。勾选同意后可先测试连接，再点「保存并启用」。
 4. **开始翻译。** 刷新已打开的网页，选中文字，再点击选区旁的蓝色图标。**仅划词不会发起请求。**
 
@@ -32,7 +33,7 @@
 
 ## 从旧版升级
 
-将新版 ZIP 解压到**原扩展目录**并覆盖同名文件，然后在 `edge://extensions/` 里点击「重新加载」，再刷新网页。不用先卸载旧版。
+商店版由 Edge 自动更新。手动安装的用户请将新版 ZIP 解压到**原扩展目录**并覆盖同名文件，然后在 `edge://extensions/` 里点击「重新加载」，再刷新网页。不用先卸载旧版。
 
 v1.2.0 及更早版本的本机密钥会保留。升级后需重新授权并启用。取消长期保存后重新保存，可改用会话密钥。
 

@@ -1,0 +1,8 @@
+{
+  "extensionName": {
+    "message": "星羽轻译"
+  },
+  "extensionDescription": {
+    "message": "网页划词翻译，在选区旁查看流式译文。支持中英互译和 19 种目标语言。在线翻译需自备硅基流动或 DeepSeek 密钥，可先离线体验。"
+  }
+}
