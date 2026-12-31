@@ -37,13 +37,13 @@
     :focus-visible { outline: 2px solid #96afff; outline-offset: 1px; }
     svg { display: block; pointer-events: none; }
     #mark {
-      width: 32px; height: 32px; padding: 3px; border-radius: 10px;
+      width: 32px; height: 32px; padding: 5px; border-radius: 10px;
       transition: transform .14s, filter .14s;
     }
     #mark svg {
-      width: 100%; height: 100%; border-radius: 7px;
+      width: 100%; height: 100%; border-radius: 6px;
       box-shadow: 0 0 0 1px #ffffffed, 0 2px 7px #18225142, 0 1px 3px #14183738;
-      background: linear-gradient(145deg, #6a89ff, #3e54e2);
+      background: linear-gradient(145deg, #67a5ff, #416df7 50%, #3733bd);
     }
     #mark:hover { transform: scale(1.06); filter: brightness(1.08); }
     #mark:active { transform: scale(.96); }
@@ -122,12 +122,12 @@
       select { height: 28px; }
     }
     @media (forced-colors: active) {
+      #mark svg { forced-color-adjust: none; }
       #mark, #panel, select { border: 1px solid ButtonText; }
     }
   `;
 
   const glyphs = {
-    mark: "M5.8 9.3h13.1M12.4 6.1v3.2M16.4 9.3c-1.3 5.9-5.6 10.3-10.5 12M9 12.5c.9 2.5 3.3 5.4 6.2 7M15.3 25.4l5.6-13 5.5 13M17.1 21.2h7.4",
     pin: "M6 3h12l-2.5 3v5l4 4h-15l4-4V6L6 3ZM12 15v6",
     close: "M5.5 5.5l13 13m0-13-13 13",
     arrow: "M3 12h17m-7-7 7 7-7 7",
@@ -136,15 +136,30 @@
   function icon(name, size) {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg");
-    const path = document.createElementNS(ns, "path");
     svg.setAttribute("viewBox", name === "mark" ? "0 0 32 32" : "0 0 24 24");
     svg.setAttribute("width", size);
     svg.setAttribute("height", size);
     svg.setAttribute("aria-hidden", "true");
+    if (name === "mark") {
+      const layers = [
+        ["#a9edff", "M5 27Q13 14 25 8C24 14 23 16 18 17.5L22 17Q21 21 13 22L17 22.5Q15 25 9 24Z"],
+        ["#fff", "M5 26Q8 12 16 10L14.5 13Q19 7 27 5Q16 14 11 20L6 27Q4.5 28 5 26Z"],
+        ["#ffe477", "M8 2.8Q8.9 7.1 13.2 8Q8.9 8.9 8 13.2Q7.1 8.9 2.8 8Q7.1 7.1 8 2.8Z"],
+        ["#fff6b6", "M24 19Q24.6 22.5 28 23Q24.6 23.5 24 27Q23.4 23.5 20 23Q23.4 22.5 24 19Z"]
+      ];
+      for (const [fill, d] of layers) {
+        const layer = document.createElementNS(ns, "path");
+        layer.setAttribute("fill", fill);
+        layer.setAttribute("d", d);
+        svg.append(layer);
+      }
+      return svg;
+    }
+    const path = document.createElementNS(ns, "path");
     path.setAttribute("d", glyphs[name]);
     path.setAttribute("fill", "none");
     path.setAttribute("stroke", "currentColor");
-    path.setAttribute("stroke-width", ["mark", "down"].includes(name) ? "2.2" : "1.8");
+    path.setAttribute("stroke-width", name === "down" ? "2.2" : "1.8");
     path.setAttribute("stroke-linejoin", "round");
     path.setAttribute("stroke-linecap", "round");
     svg.append(path);
